@@ -21,7 +21,7 @@ RSpec.describe Expense, type: :model do
 
   context 'user_id validation' do
     it 'should expect to not create a new expense without user_id' do
-      expect(Expense.create(title: 'some title', amount: 12_345, date: '8/4/2021', user_id: 1)).to_not be_valid
+      expect(Expense.create(title: 'some title', amount: 12_345, date: '8/4/2021')).to_not be_valid
     end
   end
 end
