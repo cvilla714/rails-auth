@@ -1,37 +1,21 @@
 class SessionsController < ApplicationController
   def create
-    user = User
-      .find_by(email: params['user']['email'])
-      .try(:authenticate, params['user']['password'])
+    user = User.authenticate_by(params.expect(user: %i[email password]))
 
     if user
-      session[:user_id] = user.id
-      render json: {
-        status: :created,
-        logged_in: true,
-        user: user
-      }
+      sign_in(user)
+      render json: { logged_in: true, user: user }, status: :created
     else
-      render json: { status: 401 }
+      render json: { errors: ['The email or password is not correct.'] }, status: :unauthorized
     end
   end
 
   def logged_in
-    if @current_user
-      render json: {
-        logged_in: true,
-        user: @current_user
-      }
-    else
-      render json: {
-        logged_in: false
-
-      }
-    end
+    render json: @current_user ? { logged_in: true, user: @current_user } : { logged_in: false }
   end
 
   def logout
     reset_session
-    render json: { status: 200, logged_out: true }
+    render json: { logged_out: true }
   end
 end

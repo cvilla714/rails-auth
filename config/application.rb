@@ -1,27 +1,21 @@
-require_relative "boot"
+require_relative 'boot'
 
-require "rails/all"
+require 'rails'
+require 'active_support/core_ext/integer/time'
+require 'active_record/railtie'
+require 'action_controller/railtie'
 
-# Require the gems listed in Gemfile, including any gems
-# you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
 module RailsAuth
   class Application < Rails::Application
-    # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 6.1
-
-    # Configuration for the application, engines, and railties goes here.
-    #
-    # These settings can be overridden in specific environments using the files
-    # in config/environments, which are processed later.
-    #
-    # config.time_zone = "Central Time (US & Canada)"
-    # config.eager_load_paths << Rails.root.join("extras")
+    config.load_defaults 8.1
     config.api_only = true
+
+    # The React app reaches this API through its own address, so the cookie stays on one site
+    config.session_store :cookie_store, key: '_authentication_app', expire_after: 1.day,
+                                        same_site: :lax, secure: Rails.env.production?
     config.middleware.use ActionDispatch::Cookies
-    config.middleware.use ActionDispatch::Session::CookieStore, key: '_authentication_app', expire_after: 1.days, 
-    domain: 'lavista-authentication-api.herokuapp.com', secure: true,
-    same_site:"None"
+    config.middleware.use config.session_store, config.session_options
   end
 end

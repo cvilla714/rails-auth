@@ -4,9 +4,7 @@ AllCops:
     - 'db/**/*'
     - 'bin/*'
     - 'config/**/*'
-    - 'Guardfile'
     - 'Rakefile'
-    - 'node_modules/**/*'
 
   DisplayCopNames: true
 
@@ -25,7 +23,7 @@ Metrics/AbcSize:
 Metrics/ClassLength:
   Max: 150
 Metrics/BlockLength:
-  IgnoredMethods: ['describe']
+  AllowedMethods: ['describe']
   Max: 30
 
 Style/Documentation:

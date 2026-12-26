@@ -1,26 +1,18 @@
 class RegistrationsController < ApplicationController
   def create
-    user = User.create!(
-      name: params['user']['name'],
-      email: params['user']['email'],
-      password: params['user']['password'],
-      password_confirmation: params['user']['password_confirmation']
-    )
+    user = User.new(user_params)
 
-    if user
-      session[:user_id] = user.id
-      render json: {
-        status: :created,
-        user: user
-      }
+    if user.save
+      sign_in(user)
+      render json: { user: user }, status: :created
     else
-      render json: { status: 500 }
+      render_errors(user)
     end
   end
 
-  # private
+  private
 
-  # def user_params
-  #   params.require(:user).permit(:email, :name, :password, :password_confirmation)
-  # end
+  def user_params
+    params.expect(user: %i[name email password password_confirmation])
+  end
 end

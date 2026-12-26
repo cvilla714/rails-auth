@@ -1,19 +1,19 @@
 # REST API in Rails
 
-> Project was about creating a RES API in rails
-> that can be consume in the Front End Using React and RTK Query
+> Project was about creating a REST API in rails
+> that can be consumed in the Front End Using React and RTK Query
 > based on the following ERD Model
 > ![screenshot](./erd_model_for_rest_api.png)
 
 ## Built With
 
-- Rubuy
+- Ruby
 - Rails
 - PostgreSQL
 
 ## Live Demo
 
-[Live Demo Link](https://lavista-authentication-api.herokuapp.com)
+[Expenses Tracker, the app that uses this API](https://upbeat-montalcini-94dc0b.netlify.app)
 
 ## Getting Started
 
@@ -21,9 +21,8 @@
 
 ### Prerequisites
 
-- Ruby:3.0.1
-- Rails:6.1.3
-- PostgreSQL:12.5
+- Ruby 3.3 or newer
+- PostgreSQL
 
 ### Install
 
@@ -31,11 +30,26 @@
 
 **Then you can go into the directory by typig `cd rails-auth`**
 
-**Finally just type this command `bundle install` this will install all of the gems for the project**
+**Finally run `bin/setup`. It installs the gems and prepares the database with example data**
 
 ### Usage
 
-**Once you have gone through the process of installation now run the following command `rails s` this will start the server and open in your browser a new tab where you will be able to see the API**
+**Run `bin/rails s` to start the API at http://localhost:3001. The [React app](https://github.com/cvilla714/tracker-expenses-app) uses it from there. You can log in with `luffy@onepiece.com` and `local-only-password`**
+
+### Endpoints
+
+| Request | Use |
+| --- | --- |
+| `POST /api/registrations` | Create an account and sign in |
+| `POST /api/sessions` | Sign in |
+| `GET /api/logged_in` | See who is signed in |
+| `DELETE /api/logout` | Sign out |
+| `GET, POST /api/expenses` | List or add your expenses |
+| `PUT, DELETE /api/expenses/:id` | Change or delete one of your expenses |
+
+### Deploy
+
+The `Dockerfile` runs the API on Vercel or any other container host. Set `SECRET_KEY_BASE` to a long random text and `DATABASE_URL` to a PostgreSQL database. The tables are created or updated when the server starts.
 
 ### Test
 
